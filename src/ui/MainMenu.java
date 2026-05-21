@@ -56,8 +56,13 @@ public class MainMenu {
                     default:
                         System.out.println("Invalid option selection. Choose between 1 and 5.");
                 }
+            } catch (IllegalStateException e) {
+                System.out.println("Reservation Error: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid input: " + e.getMessage());
             } catch (Exception e) {
-                System.out.println("System encountered an exception: " + e.getLocalizedMessage());
+                System.out.println("Unexpected system error encountered — please restart: " + e.getLocalizedMessage());
+                e.printStackTrace();
             }
         }
         scanner.close();
@@ -116,7 +121,7 @@ public class MainMenu {
             }
         }
 
-        System.out.println("\nAvailable Rooms:");
+        System.out.println("\n== Available Rooms == ");
         for (IRoom room : availableRooms) {
             System.out.println(room);
         }

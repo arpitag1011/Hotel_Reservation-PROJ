@@ -52,8 +52,11 @@ public class AdminMenu {
                     default:
                         System.out.println("Invalid input. Please enter a number between 1 and 5.");
                 }
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid admin input: " + e.getMessage());
             } catch (Exception e) {
-                System.out.println("An error occurred: " + e.getLocalizedMessage());
+                System.out.println("Unexpected admin runtime error: " + e.getLocalizedMessage());
+                e.printStackTrace();
             }
         }
     }

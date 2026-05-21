@@ -36,6 +36,14 @@ public class ReservationService {
     }
 
     public Reservation reserveARoom(Customer customer, IRoom room, Date checkInDate, Date checkOutDate) {
+        for (Reservation existing : reservations) {
+            if (existing.getRoom().equals(room) && hasDateConflict(existing, checkInDate, checkOutDate)) {
+                throw new IllegalStateException(
+                        "Room " + room.getRoomNumber() + " is already booked for those dates."
+                );
+            }
+        }
+
         Reservation reservation = new Reservation(customer, room, checkInDate, checkOutDate);
         reservations.add(reservation);
         return reservation;
